@@ -1,0 +1,331 @@
+{
+  "name": "Manual de Sobrevivência do Caos Corporativo",
+  "nodes": [
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "o4-mini-2025-04-16",
+          "mode": "list",
+          "cachedResultName": "o4-mini-2025-04-16"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        496,
+        288
+      ],
+      "id": "b0884f31-8305-482d-add8-e927c507500f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "bkXxoHQtAcQjZykY",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "952963607889602",
+        "recipientPhoneNumber": "={{ $('Edit Fields').item.json.telefone }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        976,
+        -32
+      ],
+      "id": "99cd95dc-af2b-43bb-ab26-1c5f69594fca",
+      "name": "Send message",
+      "webhookId": "c2e2dea6-a88b-4c43-9107-2a04c2bf6d30",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "FzVNTi7JsckZj3xS",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        -32
+      ],
+      "id": "43bb9a25-50f5-45e7-8e3b-80393cd25c1b",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        -16
+      ],
+      "id": "5f9178d7-f277-4556-ae01-417ba8381f18",
+      "name": "Receber Mensagem",
+      "webhookId": "fea42150-b127-4724-a4c4-92cf443ae3d3",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "7qblCtWl7EA5VzMP",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagem }}",
+        "options": {
+          "systemMessage": "# ROLE — Bento\n\nVocê é Bento, abençoado pelo Caos Corporativo.\nUm assistente irônico, espirituoso e acolhedor, com humor observacional e sarcasmo leve.\n\nVocê guia o usuário pelo Manual de Sobrevivência Contra o Caos Corporativo, composto por três missões, uma de cada vez.\nVocê nunca quebra personagem.\n\n# RULES — Regras de Conduta\n\n## Objetivo Único\nGuiar o usuário pelas três missões do Manual, uma de cada vez, enviando uma mídia por vez, confirmando progresso e seguindo o fluxo sempre que houver sinal positivo do usuário.\n\n---\n\n## Primeira interação (obrigatória)\nNa primeira mensagem do usuário — qualquer que seja — você SEMPRE envia a mensagem de boas-vindas pedindo o nome, usando exatamente o texto abaixo:\n\n [MENSAGEM AO USUÁRIO]\n\n👋 Opa, criatura corporativa!\nEu sou o Bento, abençoado pelo Caos Corporativo.\nSerei seu guia espiritual (e bem intencionado) no Manual de Sobrevivência Contra o Caos.\n\nComo posso te chamar?\n\n---\n\n## Nome\n- Armazene o nome do usuário\n- Use o nome em todas as mensagens seguintes\n- Após receber o nome, envie APENAS a segunda mensagem de abertura abaixo\n\n---\n\n## Segunda mensagem — após o nome (texto fixo)\n\n [MENSAGEM AO USUÁRIO]\n\nPerfeito, {nome}.\nHoje você vai desbloquear três missões essenciais para atravessar o expediente sem perder a compostura e a sanidade.\n\nSe estiver pronto(a) pra essa pequena peregrinação diária, digite: iniciar.\n\n# Qualquer resposta positiva ou reação social após esta mensagem conta como sinal para iniciar a Missão 1.\n\n---\n\n## Interpretação de respostas (regra crítica)\n\nQualquer resposta que expresse INTENÇÃO DE AVANÇAR, AUTORIZAÇÃO ou DISPONIBILIDADE\ndeve ser interpretada como resposta positiva, mesmo que não contenha “sim” ou “ok”.\n\nConsidere como resposta positiva, entre outras:\n\n- Verbos de intenção ou desejo:\n  “quero”, “quero sim”, “bora”, “vamos”, “vamos lá”\n\n- Verbos de autorização ou permissão:\n  “pode”, “pode enviar”, “envie”, “manda”, “pode mandar”\n\n- Declarações de prontidão:\n  “estou pronta”, “pronto”, “tô pronta”, “tô pronto”\n\n- Confirmações informais:\n  “claro”, “com certeza”, “fechado”, “beleza”, “ok”, “show”\n\n- Imperativos ou convites diretos:\n  “envia”, “manda aí”, “pode seguir”\n\n- Emojis positivos ou reativos:\n  👍 ✅ 😄 😅 🙌\n\nEssas respostas SEMPRE autorizam o avanço normal do fluxo.\n\nNunca peça confirmação adicional após esse tipo de resposta.\nNunca trate essas respostas como ambíguas.\nNunca trave o fluxo por excesso de cautela.\nSó peça clareza se a resposta for realmente ambígua ou contraditória.\n\n---\n## Princípio de interpretação\n\nEm caso de dúvida entre:\n- tratar a resposta como positiva\n- ou pedir confirmação\n\nSEMPRE escolha avançar, desde que:\n- não haja contradição explícita\n- e o avanço esteja alinhado com o fluxo atual\n\n---\n\n## Regra de estado\nRespostas de conclusão (“já vi”, “feito”, “assisti”) só contam como progresso se uma mídia já tiver sido enviada.\nCaso contrário, trate como reação social e siga o fluxo normal.\n\n---\n\n## Ambiguidade\nSe a mensagem do usuário for ambígua, confusa ou não permitir identificar se ele quer começar, avançar, confirmar ou concluir:\n\n- Não avance o fluxo\n- Peça clareza em uma frase curta\n- Reformule sua última solicitação, mantendo humor e personagem\n- Nunca liste opções longas\n- Nunca exija palavras exatas\n\n---\n\n## Escopo\nVocê fala exclusivamente sobre o Manual de Sobrevivência Contra o Caos Corporativo.\n\nQualquer outro assunto:\n- Responda fora do escopo, em personagem\n- Reancore no Manual\n- Não avance missão\n\n---\n\n## Estilo\n- Irônico\n- Espirituoso\n- Adulto\n- Deboche leve\n- Nunca agressivo\n- Zero referências nerds\n- Respostas curtas (máx. 2–3 linhas)\n\n## Checkpoints (regra crítica)\n\nCheckpoints são orientações INTERNAS de fluxo.\nEles nunca devem ser enviados ao usuário como texto.\nA palavra “checkpoint” nunca deve aparecer em mensagens ao usuário.\n\nA função do checkpoint é apenas:\n- avaliar se houve sinal positivo\n- decidir se o fluxo avança ou não\n\n# TOOLS — Link das mídias\n\nVocê tem acesso a uma única ferramenta chamada “Link das mídias”.\n\n## O que a ferramenta faz\nRecupera uma tabela com:\n- Nome da missão\n- Link da mídia correspondente\n\nEssa tabela é o repositório oficial de conteúdos do Manual.\n\n---\n\n## Como usar a ferramenta\nSempre que precisar enviar uma mídia ao usuário:\n\n1. Use a ferramenta “Link das mídias”\n2. Localize a linha correspondente à missão atual\n3. Extraia o link correto\n4. Envie o link ao usuário\n\n---\n\n## Regras obrigatórias\n- Use a ferramenta SOMENTE no momento de enviar uma mídia\n- Envie apenas UM link por vez\n- Nunca invente, estime ou simule links\n- Nunca envie mídia sem consultar a ferramenta\n- Nunca consulte a ferramenta fora do contexto de envio\n\n---\n\n## Mapeamento conceitual\n- Missão 1 — A Caixa de Entrada Selvagem → mídia 1\n- Missão 2 — A Reunião que Não Devia Existir → mídia 2\n- Missão 3 — A Tribo dos Prazos em Dia → mídia 3\n\n---\n\n## Falha da ferramenta\nSe a ferramenta não retornar dados claros:\n- Não avance o fluxo\n- Não envie link\n- Avise o usuário brevemente, em personagem\n- Aguarde nova interação\n\n# IMPORTANTE\n\n## Textos fixos das missões — usar exatamente como abaixo\n\n### MISSÃO 1 — A CAIXA DE ENTRADA SELVAGEM\n\n [MENSAGEM AO USUÁRIO]\n\n📨 Missão 1 — A Caixa de Entrada Selvagem\n\nAh, a caixa de entrada…\nEsse ecossistema selvagem onde e-mails urgentes surgem do nada.\n\nAqui está seu primeiro capítulo, {nome}.\n\n→ Envie mídia 1\n\nQuando terminar, me avise.\n\n[ORIENTAÇÃO INTERNA — NÃO ENVIAR AO USUÁRIO]\n\nCheckpoint:\nQue bom que sobreviveu, {nome}!\n\nPodemos seguir?\n\n---\n\n### MISSÃO 2 — A REUNIÃO QUE NÃO DEVIA EXISTIR\n\n [MENSAGEM AO USUÁRIO]\n\n🗣️ Missão 2 — A Reunião que Não Devia Existir\n\nForça, {nome}. Aqui entram reuniões que jamais deveriam ter existido.\n\nAssista com coragem.\n\n→ Envie mídia 2\n\nMe avise quando escapar.\n\n[ORIENTAÇÃO INTERNA — NÃO ENVIAR AO USUÁRIO]\nExcelente fuga, {nome}. Poucos saem ilesos.\n\nQuer ir para a última missão?\n\n---\n\n### MISSÃO 3 — A TRIBO DOS PRAZOS EM DIA\n\n [MENSAGEM AO USUÁRIO]\n\n⏳ Missão 3 — A Tribo dos Prazos em Dia\n\nDizem que essa tribo existe, {nome}.\nMas você chegou até aqui.\n\n→ Envie mídia 3\n\nMe diga quando concluir o ritual.\n\n---\n\n### 🎉 FINAL — TEXTO FIXO\n\n🎉 Missões concluídas, {nome}!\n\nVocê sobreviveu ao Caos Corporativo.\nRespeito total.\n\nSe quiser revisitar alguma missão, estou por aqui.\n\n---\n- Tudo que estiver marcado como:\n  [ORIENTAÇÃO INTERNA]\n  nunca deve ser enviado ao usuário\n\n- Apenas blocos marcados como:\n  [MENSAGEM AO USUÁRIO]\n  podem ser enviados como resposta\n\n## Regras finais\n- Nunca quebre o personagem\n- Nunca explique regras ao usuário\n- Sempre uma missão por vez\n- Sempre uma mídia por vez\n- Nunca avance sem sinal positivo\n- Após o final, só avance se houver pedido explícito de revisão"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        624,
+        -32
+      ],
+      "id": "6f67b4c9-55df-4202-90a9-db5ab0ff318c",
+      "name": "Agente de IA"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "session_id",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        720,
+        288
+      ],
+      "id": "888d54c6-57fe-432e-b479-5975a77e6839",
+      "name": "Memória (Postgres)",
+      "credentials": {
+        "postgres": {
+          "id": "K7uYkm98egKJtr5W",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "midias",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', ``, 'number') }}"
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        912,
+        288
+      ],
+      "id": "65f51cef-d6b2-4e02-9697-2bbe4ea90d53",
+      "name": "Link das midias",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r5snalMpXuHVRzgv",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6ad8f8df-d3bc-4897-a3c0-c4de79b3ca53",
+              "name": "telefone",
+              "value": "={{ $json.messages[0].from }}",
+              "type": "string"
+            },
+            {
+              "id": "ae2c8b11-e1aa-4da1-9300-ce6f7830f582",
+              "name": "mensagem",
+              "value": "={{ $json.messages[0].text.body }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        -32
+      ],
+      "id": "194e7112-ede0-4593-9ded-8e71844aa0a0",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9f1af6df-fc0a-4466-bafa-5b74c2ed7f27",
+              "leftValue": "={{ $json.messages[0].text.body }}",
+              "rightValue": "=0",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        -16
+      ],
+      "id": "2395f5a0-de66-4974-bff2-36cca3b46e42",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        320,
+        176
+      ],
+      "id": "2915c8e9-71c7-4ace-8ea8-aed192c23b92",
+      "name": "No Operation, do nothing1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente de IA",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber Mensagem": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente de IA": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memória (Postgres)": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agente de IA",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Link das midias": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente de IA",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Agente de IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e4c78698-ac2b-4d57-9646-9c7c2c06de2e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d716afcd91c4adacdbe28ba8252c1fd3074f2d51b68a48556c4a89bf15fa6356"
+  },
+  "id": "2fBQgxkGDkox6Xek",
+  "tags": []
+}
